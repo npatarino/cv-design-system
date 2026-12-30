@@ -1,6 +1,7 @@
 /**
  * @file Generate the canonical favicon / apple-touch-icon / manifest
- * icon set from `assets/logos/favicon.svg`.
+ * icon set from `assets/logos/favicon.svg` (and the mask icon from
+ * `assets/logos/logo-character.svg`).
  *
  * Outputs (under `assets/icons/`):
  *   - favicon.svg                (copy of logos/favicon.svg, the canonical mark)
@@ -25,6 +26,9 @@ import sharp from "sharp";
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = resolve(dirname(__filename), "..");
 const SRC_SVG = resolve(ROOT, "assets/logos/favicon.svg");
+const SRC_MARK = resolve(ROOT, "assets/logos/logo-character.svg");
+/** Lemon: the tile runs to the edge, so iOS and Android mask a full square. */
+const TILE = { r: 249, g: 215, b: 28, alpha: 1 };
 const OUT_DIR = resolve(ROOT, "assets/icons");
 
 /**
@@ -66,7 +70,8 @@ async function rasterise(svg, outPath, size, padding, options = {}) {
 /**
  * Build the monochrome mask-icon (Safari pinned tab uses it).
  *
- * Strategy: take the canonical SVG and replace every fill with #000.
+ * Strategy: take the mate without its tile, centred in a square, with every
+ * fill in #000. With the tile it would be a black square.
  * The browser tints it with the `<link rel="mask-icon" color="...">`
  * value at render time, so the source must be flat black.
  *
@@ -74,7 +79,10 @@ async function rasterise(svg, outPath, size, padding, options = {}) {
  * @returns {string}
  */
 function toMaskIcon(sourceSvg) {
+  const [x, y, w, h] = sourceSvg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  const square = [x + (w - h) / 2, y, h, h].map((n) => Number(n.toFixed(2))).join(" ");
   return sourceSvg
+    .replace(/width="[^"]+" height="[^"]+" viewBox="[^"]+"/, `width="256" height="256" viewBox="${square}"`)
     .replace(/fill="[^"]+"/g, 'fill="#000000"')
     .replace(/<svg/i, '<svg color="#000000"');
 }
@@ -92,20 +100,20 @@ async function main() {
   await mkdir(OUT_DIR, { recursive: true });
 
   const svg = await readFile(SRC_SVG);
-  const svgString = svg.toString("utf8");
+  const markSvg = await readFile(SRC_MARK, "utf8");
 
   await copyFile(SRC_SVG, resolve(OUT_DIR, "favicon.svg"));
-  await writeFile(resolve(OUT_DIR, "mask-icon.svg"), toMaskIcon(svgString));
+  await writeFile(resolve(OUT_DIR, "mask-icon.svg"), toMaskIcon(markSvg));
 
   await rasterise(svg, resolve(OUT_DIR, "favicon-32x32.png"), 32, 0);
   await rasterise(svg, resolve(OUT_DIR, "apple-touch-icon.png"), 180, 0.06, {
-    background: { r: 253, g: 253, b: 253, alpha: 1 },
+    background: TILE,
   });
   await rasterise(svg, resolve(OUT_DIR, "icon-192.png"), 192, 0.05, {
-    background: { r: 253, g: 253, b: 253, alpha: 1 },
+    background: TILE,
   });
   await rasterise(svg, resolve(OUT_DIR, "icon-512.png"), 512, 0.05, {
-    background: { r: 253, g: 253, b: 253, alpha: 1 },
+    background: TILE,
   });
 
   const summary = ["favicon.svg", "favicon-32x32.png", "apple-touch-icon.png", "mask-icon.svg", "icon-192.png", "icon-512.png"];

@@ -1,6 +1,6 @@
 {
   "name": "@chimichurricode/design-system",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "description": "Chimi design system — tokens (colors, typography, recipes) as CSS variables and ES modules, plus shared Astro components and SEO helpers.",
   "type": "module",
   "repository": {
@@ -61,6 +61,7 @@
     "./ThemeIcons.astro": "./components/ThemeIcons.astro",
     "./SEOHead.astro": "./components/SEOHead.astro",
     "./BrandMark.astro": "./components/BrandMark.astro",
+    "./BrandMarkNamed.astro": "./components/BrandMarkNamed.astro",
     "./BrandFavicon.astro": "./components/BrandFavicon.astro",
     "./BrandLogoWordmark.astro": "./components/BrandLogoWordmark.astro",
     "./BrandLogoCircle.astro": "./components/BrandLogoCircle.astro",
@@ -78,7 +79,9 @@
     "./assets/logos/favicon.svg": "./assets/logos/favicon.svg",
     "./assets/logos/logo-character.svg": "./assets/logos/logo-character.svg",
     "./assets/logos/logo-circle.svg": "./assets/logos/logo-circle.svg",
-    "./assets/logos/logo-code.svg": "./assets/logos/logo-code.svg",
+    "./assets/logos/logo-linea.svg": "./assets/logos/logo-linea.svg",
+    "./assets/logos/logo-mate-nombre.svg": "./assets/logos/logo-mate-nombre.svg",
+    "./assets/logos/logo-code.svg": "./assets/logos/logo-linea.svg",
     "./assets/icons/*": "./assets/icons/*",
     "./assets/og/*": "./assets/og/*",
     "./recipes": "./recipes.mjs",

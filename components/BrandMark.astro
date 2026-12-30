@@ -1,7 +1,7 @@
 ---
 /*
- * BrandMark — the Chimichurri Code character glyph (the silhouette of the
- * chimi/mate). Inlined as SVG so it inherits the surrounding `color` via
+ * BrandMark — the Chimichurri Code character glyph (the mate,
+ * with its straw and base line). Inlined as SVG so it inherits the surrounding `color` via
  * `fill="currentColor"`, which means it adapts to the active theme:
  *   - dark: ivory on charcoal canvas
  *   - light: charcoal on ivory canvas
@@ -13,9 +13,8 @@
  * Drawing a mate inline with ad-hoc `<path>` data is forbidden — the linter
  * won't catch it, but review will. See `docs/recipes.md#brand-assets`.
  *
- * Tip for callers: wrap it in a span/anchor that sets `color` to brand teal
- * (var(--recipe-accent)) if you want it tinted instead of adapting to the
- * carrying recipe.
+ * The logo only goes in Charcoal, Lemon or Ivory, so let it take the ink of the
+ * recipe (`--recipe-ink`). Never below 16 px of height.
  *
  * Source SVG: `assets/logos/logo-character.svg`. This component duplicates
  * the paths so it's bundled with the design system and doesn't depend on a
@@ -39,5 +38,5 @@ const labelled = !!ariaLabel;
   aria-label={ariaLabel}
   aria-hidden={labelled ? undefined : "true"}
 >
-  <path d="M37.8701 81.4731H0V72.3745H37.8701V81.4731ZM35.8447 3.60101L24.6592 22.975H30.2188L32.3936 27.1323C34.2245 30.6325 35.5294 35.0595 36.377 38.9584C37.2315 42.8897 37.7793 47.0262 37.7793 50.1664C37.7793 55.7397 36.4235 61.5238 31.1787 64.9164C28.8894 66.3973 26.4668 66.9785 24.5088 67.2475C22.5718 67.5135 20.5638 67.5346 18.8896 67.5346C17.2156 67.5346 15.2083 67.5134 13.2715 67.2475C11.3134 66.9786 8.89011 66.3974 6.60059 64.9164C1.35582 61.5238 2.76806e-05 55.7397 0 50.1664C0 47.0262 0.547808 42.8897 1.40234 38.9584C2.24988 35.0595 3.55482 30.6325 5.38574 27.1323L7.56055 22.975H16.8291L29.9717 0.210388L35.8447 3.60101ZM12.3594 34.1362C10.424 39.2837 9.22266 46.3309 9.22266 50.1674C9.22266 54.5555 10.2876 56.3181 11.6094 57.1733C12.3335 57.6417 13.2815 57.9409 14.5254 58.1118C15.7735 58.2832 17.2166 58.3139 18.8896 58.3139C20.5627 58.3139 22.0058 58.2832 23.2539 58.1118C24.4978 57.9409 25.4458 57.6417 26.1699 57.1733C27.4917 56.3181 28.5566 54.5556 28.5566 50.1674C28.5566 46.3309 27.3553 39.2837 25.4199 34.1362H12.3594Z"/>
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M35.845 3.601L24.659 22.975H30.219L32.394 27.132C34.224 30.633 35.529 35.059 36.377 38.958C37.231 42.89 37.779 47.026 37.779 50.166C37.779 55.74 36.423 61.524 31.179 64.916C28.889 66.397 26.467 66.978 24.509 67.248C22.572 67.513 20.564 67.535 18.89 67.535C17.216 67.535 15.208 67.513 13.271 67.248C11.313 66.979 8.89 66.397 6.601 64.916C1.356 61.524 0 55.74 0 50.166C0 47.026 0.548 42.89 1.402 38.958C2.25 35.059 3.555 30.633 5.386 27.132L7.561 22.975H16.829L29.972 0.21L35.845 3.601ZM12.359 34.136C10.424 39.284 9.223 46.331 9.223 50.167C9.223 54.556 10.288 56.318 11.609 57.173C12.334 57.642 13.281 57.941 14.525 58.112C15.774 58.283 17.217 58.314 18.89 58.314C20.563 58.314 22.006 58.283 23.254 58.112C24.498 57.941 25.446 57.642 26.17 57.173C27.492 56.318 28.557 54.556 28.557 50.167C28.557 46.331 27.355 39.284 25.42 34.136H12.359ZM2.367 72.374H35.503V81.473H2.367Z"/>
 </svg>
