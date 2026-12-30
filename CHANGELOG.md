@@ -6,6 +6,24 @@ and the project follows [Semantic Versioning](https://semver.org/) (`0.x`).
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-30
+
+### Changed
+
+- **The final Chimichurri Code logos.** `BrandLogoWordmark` is now the one-line logo (CHIMICHURRI CODE with the mate as the O) instead of the stacked lockup, so it is wider and lower: at the same `size` (its width) it is 15 % as tall as it is wide, where it was 53 %. Check the places that size it. `BrandMark`, `BrandLogoCircle` and `BrandFavicon` take their final drawings, with a shorter base line under the mate.
+- **The logo only goes in Charcoal, Lemon and Ivory.** The defaults follow: `BrandFavicon` is a Charcoal mate on a rounded Lemon tile (it was teal in a ring), and the hollow of the mate in `BrandLogoCircle` is empty unless `markColor` is passed.
+- `assets/icons`: favicon, touch icon, manifest icons and mask icon redrawn from the new mark. The mask icon is the mate without its tile. Sites get them on their next build.
+- `assets/og`: the site cards carry the new mark, and `brand.webp` is redrawn.
+
+### Added
+
+- `BrandMarkNamed`, the mate with CHIMI / CHURRI / CODE inside, for near-square pieces from 72 px tall.
+- `assets/logos/logo-linea.svg` and `assets/logos/logo-mate-nombre.svg`.
+
+### Deprecated
+
+- `assets/logos/logo-code.svg` is gone. The import path stays as an alias of `logo-linea.svg` and will be removed in 1.0.
+
 ## [0.13.0] - 2026-11-26
 
 ### Changed

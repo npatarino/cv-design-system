@@ -361,14 +361,15 @@ Las marcas también son tokens — viven una sola vez y se consumen por nombre. 
 
 | Asset | Cómo invocarlo | Source |
 |---|---|---|
-| Mate (glyph solo) | `<BrandMark />` (Astro) · `CCLogo.mark()` (vanilla JS) | [`components/BrandMark.astro`](../components/BrandMark.astro) · [`assets/logos/logo-character.svg`](../assets/logos/logo-character.svg) |
-| Wordmark horizontal (mate + CODE®) | `<BrandLogoWordmark />` · `CCLogo.wordmark()` | [`components/BrandLogoWordmark.astro`](../components/BrandLogoWordmark.astro) |
-| Sello circular (medallón) | `<BrandLogoCircle />` | [`components/BrandLogoCircle.astro`](../components/BrandLogoCircle.astro) |
-| Favicon (mate en squircle) | `<BrandFavicon />` · `CCLogo.favicon()` | [`components/BrandFavicon.astro`](../components/BrandFavicon.astro) |
+| Una línea, desde 16px de alto | `<BrandLogoWordmark />` · `CCLogo.wordmark()` | [`components/BrandLogoWordmark.astro`](../components/BrandLogoWordmark.astro) · [`assets/logos/logo-linea.svg`](../assets/logos/logo-linea.svg) |
+| Mate, desde 16px de alto | `<BrandMark />` (Astro) · `CCLogo.mark()` (vanilla JS) | [`components/BrandMark.astro`](../components/BrandMark.astro) · [`assets/logos/logo-character.svg`](../assets/logos/logo-character.svg) |
+| Mate con nombre, desde 72px de alto | `<BrandMarkNamed />` · `CCLogo.namedMate()` | [`components/BrandMarkNamed.astro`](../components/BrandMarkNamed.astro) · [`assets/logos/logo-mate-nombre.svg`](../assets/logos/logo-mate-nombre.svg) |
+| Sello, de adorno, desde 120px | `<BrandLogoCircle />` · `CCLogo.seal()` | [`components/BrandLogoCircle.astro`](../components/BrandLogoCircle.astro) · [`assets/logos/logo-circle.svg`](../assets/logos/logo-circle.svg) |
+| Icono (mate con su fondo) | `<BrandFavicon />` · `CCLogo.favicon()` | [`components/BrandFavicon.astro`](../components/BrandFavicon.astro) · [`assets/logos/favicon.svg`](../assets/logos/favicon.svg) |
 
 **Regla del mate**: cualquier representación visual del mate usa `BrandMark` / `CCLogo.mark()` o el SVG de `logo-character.svg` directo. Está prohibido inventar un mate con `<path>` ad-hoc — el linter visual no lo va a cazar, pero el review humano sí. Si necesitás una variante (mate+steam, mate+bombilla, mate+termo), agregala como prop o extension al componente, no como dibujo nuevo.
 
-Color: los componentes son single-color (`fill="currentColor"`) salvo `BrandFavicon` y `BrandLogoCircle` que aceptan dos colores (disco + mark, ring + mark). El wrapper define el color via `color: var(--recipe-em)` o equivalente — el mate hereda y respeta la receta del host.
+Color: el logo va solo en Charcoal, Lemon o Ivory. Los componentes son de una tinta (`fill="currentColor"`) y toman la de la receta con `color: var(--recipe-ink)`. `BrandFavicon` acepta además el color del fondo, y `BrandLogoCircle` el del hueco del mate, que va vacío por defecto.
 
 ---
 

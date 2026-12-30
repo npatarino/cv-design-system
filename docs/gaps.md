@@ -86,12 +86,12 @@ Paths: this repo is `cv-design-system`. The slides live in the `cv-talks` repo a
 
 ### Brand logo + font assets — closed
 
-- Canonical SVG logos (`logo-character`, `logo-circle`, `logo-code`, `favicon`) live in `assets/logos/`.
+- Canonical SVG logos (`logo-linea`, `logo-character`, `logo-mate-nombre`, `logo-circle`, `favicon`) live in `assets/logos/`.
 - The licensed font files (CHANEY, At Aero, Scilla Narrow, Thunder, Nudica Mono) live in the private repo `npatarino/cv-fonts` (since 0.8.1). Sites fetch them at build time with `chimi-fetch-fonts` (see "Fonts" in the README).
 
 Consumer pattern:
 
-- **Astro sites**: the brand components — `BrandMark`, `BrandFavicon`, `BrandLogoWordmark`, `BrandLogoCircle` — inline the SVG with theme-aware colors via `currentColor` or props.
+- **Astro sites**: the brand components — `BrandMark`, `BrandMarkNamed`, `BrandFavicon`, `BrandLogoWordmark`, `BrandLogoCircle` — inline the SVG with theme-aware colors via `currentColor` or props.
 - **Static sites that need the asset on disk**: `scripts/copy-asset.mjs <package-path> <target>` for one file, `scripts/sync-dir.mjs <subdir> <target-dir>` for a directory, `chimi-fetch-fonts public/fonts` for the fonts. Synced output is git-ignored and regenerated at build time.
 
 ### Light theme over recipes — closed (2026-05-01)
